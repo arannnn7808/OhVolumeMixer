@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&labelColor=1F2328" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-21-8957E5?style=for-the-badge&labelColor=1F2328" alt="21 languages">
   <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -51,7 +51,7 @@
 - **工作列**：將滑鼠停在應用程式按鈕上即可控制該應用程式。
 - 可自訂的**備用快速鍵**（預設 `Ctrl + Alt + ↑ / ↓ / M`）。
 - 具動畫效果的浮動音量列，顯示應用程式圖示與名稱。
-- 21 種語言、10 種佈景主題與 6 種字型。
+- 21 種語言、20 種佈景主題與 6 種字型。
 
 ## 下載
 

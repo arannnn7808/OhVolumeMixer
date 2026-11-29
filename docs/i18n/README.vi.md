@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&labelColor=1F2328" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-21-8957E5?style=for-the-badge&labelColor=1F2328" alt="21 languages">
   <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -51,7 +51,7 @@
 - **Thanh tác vụ**: trỏ chuột vào nút của một ứng dụng để điều chỉnh ứng dụng đó.
 - **Phím tắt dự phòng** có thể tùy chỉnh (mặc định `Ctrl + Alt + ↑ / ↓ / M`).
 - Thanh nổi có hiệu ứng, hiển thị biểu tượng và tên ứng dụng.
-- 21 ngôn ngữ, 10 chủ đề và 6 phông chữ.
+- 21 ngôn ngữ, 20 chủ đề và 6 phông chữ.
 
 ## Tải xuống
 

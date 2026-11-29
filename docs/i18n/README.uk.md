@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&labelColor=1F2328" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-21-8957E5?style=for-the-badge&labelColor=1F2328" alt="21 languages">
   <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -51,7 +51,7 @@
 - **Панель завдань**: наведіть курсор на кнопку програми, щоб керувати саме нею.
 - Налаштовувані **резервні сполучення клавіш** (за замовчуванням `Ctrl + Alt + ↑ / ↓ / M`).
 - Анімована плаваюча панель із піктограмою та назвою програми.
-- 21 мова, 10 тем і 6 шрифтів.
+- 21 мова, 20 тем і 6 шрифтів.
 
 ## Завантаження
 

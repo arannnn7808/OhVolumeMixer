@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&labelColor=1F2328" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-21-8957E5?style=for-the-badge&labelColor=1F2328" alt="21 languages">
   <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -51,7 +51,7 @@
 - **Панель задач**: наведите курсор на кнопку приложения, чтобы управлять именно им.
 - Настраиваемые **резервные сочетания клавиш** (по умолчанию `Ctrl + Alt + ↑ / ↓ / M`).
 - Анимированная плавающая панель со значком и названием приложения.
-- 21 язык, 10 тем и 6 шрифтов.
+- 21 язык, 20 тем и 6 шрифтов.
 
 ## Загрузка
 

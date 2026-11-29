@@ -14,6 +14,7 @@ pub struct Config {
     pub hotkey_down: String,
     pub hotkey_mute: String,
     pub wheel_enabled: bool,
+    pub auto_update: bool,
 }
 
 impl Default for Config {
@@ -28,6 +29,7 @@ impl Default for Config {
             hotkey_down: "Ctrl+Alt+Down".into(),
             hotkey_mute: "Ctrl+Alt+M".into(),
             wheel_enabled: true,
+            auto_update: true,
         }
     }
 }

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&labelColor=1F2328" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-21-8957E5?style=for-the-badge&labelColor=1F2328" alt="21 languages">
   <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -51,7 +51,7 @@
 - **Barra de tarefas**: com o mouse sobre o botão de um aplicativo, você controla esse aplicativo.
 - **Atalhos de reserva** configuráveis (`Ctrl + Alt + ↑ / ↓ / M` por padrão).
 - Barra flutuante animada com o ícone e o nome do aplicativo.
-- 21 idiomas, 10 temas e 6 fontes.
+- 21 idiomas, 20 temas e 6 fontes.
 
 ## Download
 

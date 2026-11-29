@@ -10,6 +10,7 @@ use crate::ui::theme::Theme;
 pub const ROW_TEXT_INSET: f32 = 54.0;
 pub const ROW_HINT_TOP: f32 = 33.0;
 pub const ROW_HINT_BOTTOM: f32 = 12.0;
+const THEME_LABEL_HEIGHT: f32 = 22.0;
 pub const GLYPH_CHEVRON: char = '\u{E70D}';
 pub const GLYPH_CHECK: char = '\u{E73E}';
 
@@ -176,7 +177,7 @@ pub fn theme_card(
     s: f32,
 ) {
     let swatch = RectF {
-        bottom: rect.top + 58.0 * s,
+        bottom: rect.bottom - THEME_LABEL_HEIGHT * s,
         ..rect
     };
     let radius = 8.0 * s;
@@ -197,11 +198,12 @@ pub fn theme_card(
         current.border_strength * 1.4,
     );
 
+    let card_height = (swatch.height() - 16.0 * s).min(28.0 * s);
     let card = RectF::new(
         swatch.left + 9.0 * s,
-        swatch.top + 15.0 * s,
+        swatch.top + (swatch.height() - card_height) * 0.5,
         swatch.width() - 18.0 * s,
-        28.0 * s,
+        card_height,
     );
     p.shadow(card, 5.0 * s, 6.0 * s, 2.0 * s, sample.shadow * 0.6);
     p.rect(card, 5.0 * s, sample.row, 1.0);

@@ -1,11 +1,13 @@
 [package]
 name = "ohvolumemixer"
-version = "1.0.0"
-description = "Mezclador de volumen por aplicación para Windows con Alt + rueda, atajos y barra flotante"
+version = "1.1.0"
+description = "Per-app volume mixer for Windows with Alt + mouse wheel, hotkeys and an on-screen bar"
+repository = "https://github.com/arannnn7808/OhVolumeMixer"
 edition = "2021"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 toml = "0.8"
 
 [build-dependencies]
@@ -19,7 +21,9 @@ features = [
     "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
     "Win32_Media_Audio",
+    "Win32_Networking_WinHttp",
     "Win32_Security",
+    "Win32_Security_Cryptography",
     "Win32_Storage_EnhancedStorage",
     "Win32_Storage_FileSystem",
     "Win32_Storage_Packaging_Appx",

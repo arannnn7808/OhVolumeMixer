@@ -22,9 +22,19 @@ pub enum ThemeId {
     Rose,
     Graphite,
     Sand,
+    Lavender,
+    Mint,
+    Sky,
+    Peach,
+    Nebula,
+    Cherry,
+    Mocha,
+    Neon,
+    Amber,
+    Slate,
 }
 
-pub const ALL: [ThemeId; 10] = [
+pub const ALL: [ThemeId; 20] = [
     ThemeId::System,
     ThemeId::Dark,
     ThemeId::Light,
@@ -35,10 +45,21 @@ pub const ALL: [ThemeId; 10] = [
     ThemeId::Rose,
     ThemeId::Graphite,
     ThemeId::Sand,
+    ThemeId::Lavender,
+    ThemeId::Mint,
+    ThemeId::Sky,
+    ThemeId::Peach,
+    ThemeId::Nebula,
+    ThemeId::Cherry,
+    ThemeId::Mocha,
+    ThemeId::Neon,
+    ThemeId::Amber,
+    ThemeId::Slate,
 ];
 
-const KEYS: [&str; 10] = [
+const KEYS: [&str; 20] = [
     "system", "dark", "light", "midnight", "ocean", "forest", "sunset", "rose", "graphite", "sand",
+    "lavender", "mint", "sky", "peach", "nebula", "cherry", "mocha", "neon", "amber", "slate",
 ];
 
 impl ThemeId {
@@ -174,6 +195,77 @@ const SAND: Palette = palette(
     [190.0, 120.0, 48.0],
 );
 
+const LAVENDER: Palette = palette(
+    true,
+    [244.0, 240.0, 252.0],
+    [253.0, 251.0, 255.0],
+    [44.0, 34.0, 66.0],
+    [124.0, 88.0, 220.0],
+);
+const MINT: Palette = palette(
+    true,
+    [236.0, 247.0, 242.0],
+    [249.0, 255.0, 252.0],
+    [26.0, 52.0, 42.0],
+    [18.0, 156.0, 116.0],
+);
+const SKY: Palette = palette(
+    true,
+    [236.0, 244.0, 252.0],
+    [249.0, 252.0, 255.0],
+    [22.0, 40.0, 62.0],
+    [28.0, 132.0, 226.0],
+);
+const PEACH: Palette = palette(
+    true,
+    [253.0, 240.0, 232.0],
+    [255.0, 250.0, 246.0],
+    [72.0, 40.0, 28.0],
+    [236.0, 104.0, 64.0],
+);
+const NEBULA: Palette = palette(
+    false,
+    [21.0, 15.0, 36.0],
+    [36.0, 26.0, 58.0],
+    [238.0, 232.0, 252.0],
+    [182.0, 124.0, 255.0],
+);
+const CHERRY: Palette = palette(
+    false,
+    [28.0, 11.0, 15.0],
+    [48.0, 19.0, 25.0],
+    [252.0, 232.0, 234.0],
+    [255.0, 84.0, 104.0],
+);
+const MOCHA: Palette = palette(
+    false,
+    [29.0, 23.0, 19.0],
+    [46.0, 37.0, 31.0],
+    [242.0, 230.0, 218.0],
+    [214.0, 162.0, 106.0],
+);
+const NEON: Palette = palette(
+    false,
+    [11.0, 9.0, 22.0],
+    [23.0, 19.0, 40.0],
+    [234.0, 240.0, 255.0],
+    [0.0, 230.0, 255.0],
+);
+const AMBER: Palette = palette(
+    false,
+    [23.0, 19.0, 11.0],
+    [39.0, 33.0, 20.0],
+    [250.0, 240.0, 220.0],
+    [255.0, 190.0, 30.0],
+);
+const SLATE: Palette = palette(
+    false,
+    [23.0, 27.0, 33.0],
+    [35.0, 41.0, 50.0],
+    [226.0, 232.0, 240.0],
+    [100.0, 178.0, 236.0],
+);
+
 fn luminance(c: Rgb) -> f32 {
     (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255.0
 }
@@ -296,6 +388,16 @@ pub fn resolve(id: ThemeId) -> Theme {
         ThemeId::Rose => build(&ROSE),
         ThemeId::Graphite => build(&GRAPHITE),
         ThemeId::Sand => build(&SAND),
+        ThemeId::Lavender => build(&LAVENDER),
+        ThemeId::Mint => build(&MINT),
+        ThemeId::Sky => build(&SKY),
+        ThemeId::Peach => build(&PEACH),
+        ThemeId::Nebula => build(&NEBULA),
+        ThemeId::Cherry => build(&CHERRY),
+        ThemeId::Mocha => build(&MOCHA),
+        ThemeId::Neon => build(&NEON),
+        ThemeId::Amber => build(&AMBER),
+        ThemeId::Slate => build(&SLATE),
     }
 }
 

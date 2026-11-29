@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&labelColor=1F2328" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-21-8957E5?style=for-the-badge&labelColor=1F2328" alt="21 languages">
   <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -51,7 +51,7 @@
 - **Barra delle applicazioni**: passa il mouse sul pulsante di un'app per controllare quell'app.
 - **Scorciatoie di riserva** configurabili (`Ctrl + Alt + ↑ / ↓ / M` per impostazione predefinita).
 - Barra mobile animata con l'icona e il nome dell'app.
-- 21 lingue, 10 temi e 6 caratteri.
+- 21 lingue, 20 temi e 6 caratteri.
 
 ## Download
 

@@ -80,7 +80,7 @@ pub(super) struct Settings {
     dropdown_scroll: usize,
     drag: Option<SliderId>,
     nav_position: f32,
-    toggles: [f32; 2],
+    toggles: [f32; 3],
     startup: bool,
     preview_volume: f32,
     preview_target: f32,
@@ -190,10 +190,8 @@ pub fn open() {
         let state = Settings {
             hwnd,
             report: app::apply(&cfg),
-            toggles: [
-                if startup { 1.0 } else { 0.0 },
-                if cfg.wheel_enabled { 1.0 } else { 0.0 },
-            ],
+            toggles: [startup, cfg.wheel_enabled, cfg.auto_update]
+                .map(|on| if on { 1.0 } else { 0.0 }),
             cfg,
             section: Section::General,
             section_t: 1.0,
@@ -283,6 +281,10 @@ impl Settings {
         }
     }
 
+    fn toggle_targets(&self) -> [bool; 3] {
+        [self.startup, self.cfg.wheel_enabled, self.cfg.auto_update]
+    }
+
     fn ensure_resources(&mut self) {
         let width = (WIDTH * self.scale).round() as i32;
         let height = (HEIGHT * self.scale).round() as i32;
@@ -340,7 +342,7 @@ impl Settings {
         self.last_frame = now;
 
         self.nav_position = approach(self.nav_position, self.section.index() as f32, dt, NAV_TAU);
-        let toggle_targets = [self.startup, self.cfg.wheel_enabled];
+        let toggle_targets = self.toggle_targets();
         for (value, on) in self.toggles.iter_mut().zip(toggle_targets) {
             *value = approach(*value, if on { 1.0 } else { 0.0 }, dt, TOGGLE_TAU);
         }
@@ -352,8 +354,11 @@ impl Settings {
         }
 
         let settled = self.nav_position == self.section.index() as f32
-            && self.toggles[0] == if self.startup { 1.0 } else { 0.0 }
-            && self.toggles[1] == if self.cfg.wheel_enabled { 1.0 } else { 0.0 }
+            && self
+                .toggles
+                .iter()
+                .zip(self.toggle_targets())
+                .all(|(value, on)| *value == if on { 1.0 } else { 0.0 })
             && self.section_t >= 1.0
             && self.preview_volume == self.preview_target
             && self.preview_pulse == 0.0;
@@ -544,6 +549,10 @@ impl Settings {
             }
             Some(Hit::Toggle(ToggleId::Wheel)) => {
                 self.cfg.wheel_enabled = !self.cfg.wheel_enabled;
+                self.commit();
+            }
+            Some(Hit::Toggle(ToggleId::AutoUpdate)) => {
+                self.cfg.auto_update = !self.cfg.auto_update;
                 self.commit();
             }
             Some(Hit::Slider(id)) => {

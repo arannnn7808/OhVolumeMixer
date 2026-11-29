@@ -30,11 +30,13 @@ use crate::ui::fonts;
 use crate::ui::osd::{self, OsdInfo};
 use crate::ui::settings as settings_window;
 use crate::ui::tray::{self, MenuCommand};
+use crate::update;
 
 pub const WM_APP_OSD: u32 = WM_APP + 1;
 pub const WM_APP_TRAY: u32 = WM_APP + 2;
 pub const WM_APP_MASK: u32 = WM_APP + 3;
 pub const WM_APP_SETTINGS: u32 = WM_APP + 4;
+pub const WM_APP_UPDATE: u32 = WM_APP + 5;
 
 const CLASS_NAME: PCWSTR = w!("OhVolumeMixerMain");
 const MUTEX_NAME: PCWSTR = w!("Local\\OhVolumeMixer.SingleInstance");
@@ -174,6 +176,10 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
         WM_APP_OSD => osd::show(*Box::from_raw(lparam.0 as *mut OsdInfo)),
         WM_APP_MASK => hook::send_menu_mask(),
         WM_APP_SETTINGS => settings_window::open(),
+        WM_APP_UPDATE => {
+            let version = *Box::from_raw(lparam.0 as *mut String);
+            tray::notify(hwnd, &i18n::text().updating.replace("{version}", &version));
+        }
         WM_DESTROY => {
             settings_window::close();
             hook::uninstall();
@@ -259,6 +265,7 @@ pub fn run() -> Result<()> {
         tray::add(hwnd);
         let report = apply(&cfg);
         worker::start();
+        update::start();
         hook::install()?;
         SetTimer(Some(hwnd), TIMER_REHOOK, REHOOK_MS, None);
         startup_warnings(&cfg, load_error, report);

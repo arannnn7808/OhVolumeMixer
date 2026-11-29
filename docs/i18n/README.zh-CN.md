@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-0A84FF?style=for-the-badge&labelColor=1F2328" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&labelColor=1F2328" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-21-8957E5?style=for-the-badge&labelColor=1F2328" alt="21 languages">
   <img src="https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -51,7 +51,7 @@
 - **任务栏**：将鼠标悬停在应用按钮上即可控制该应用。
 - 可自定义的**备用快捷键**（默认 `Ctrl + Alt + ↑ / ↓ / M`）。
 - 带动画的浮动音量条，显示应用图标和名称。
-- 21 种语言、10 种主题和 6 种字体。
+- 21 种语言、20 种主题和 6 种字体。
 
 ## 下载
 

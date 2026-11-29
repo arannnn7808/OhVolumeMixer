@@ -14,7 +14,7 @@ use crate::ui::render::{self, Body, Metrics, Scene};
 use crate::ui::theme::{self, Theme};
 
 pub const WIDTH: f32 = 700.0;
-pub const HEIGHT: f32 = 500.0;
+pub const HEIGHT: f32 = 610.0;
 const SIDEBAR: f32 = 206.0;
 const PANEL_LEFT: f32 = 222.0;
 const PANEL_RIGHT: f32 = 678.0;
@@ -31,13 +31,13 @@ const FIELD_RESERVE: f32 = 16.0 + CONTROL_WIDTH + 12.0;
 const TOGGLE_RESERVE: f32 = 16.0 + 40.0 + 12.0;
 const SLIDER_RESERVE: f32 = 26.0 + SLIDER_WIDTH + 58.0 + 8.0;
 const DROPDOWN_ITEM: f32 = 32.0;
-const PREVIEW_TOP: f32 = 58.0;
-const THEMES_LABEL_TOP: f32 = 192.0;
-const THEMES_TOP: f32 = 222.0;
+const PREVIEW_TOP: f32 = 50.0;
+const THEMES_LABEL_TOP: f32 = 260.0;
+const THEMES_TOP: f32 = 288.0;
 const THEME_COLUMNS: usize = 5;
-const THEME_GAP: f32 = 12.0;
-const THEME_CELL: f32 = 82.0;
-const FONT_ROW_TOP: f32 = 410.0;
+const THEME_GAP: f32 = 10.0;
+const THEME_CELL: f32 = 66.0;
+const FONT_ROW_TOP: f32 = 186.0;
 const PREVIEW_TITLE: &str = "OhVolumeMixer";
 const VERSION: &str = concat!("v", env!("CARGO_PKG_VERSION"));
 
@@ -46,6 +46,7 @@ const GLYPH_SHORTCUTS: char = '\u{E765}';
 const GLYPH_APPEARANCE: char = '\u{E790}';
 const GLYPH_LANGUAGE: char = '\u{E774}';
 const GLYPH_STARTUP: char = '\u{E7E8}';
+const GLYPH_UPDATE: char = '\u{E895}';
 const GLYPH_STEP: char = '\u{E767}';
 const GLYPH_DURATION: char = '\u{E916}';
 const GLYPH_UP: char = '\u{E995}';
@@ -72,6 +73,7 @@ impl Section {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ToggleId {
     Startup,
+    AutoUpdate,
     Wheel,
 }
 
@@ -413,6 +415,29 @@ fn general(p: &mut Painter, ctx: &Ctx, frame: &mut Frame) {
         s,
     );
     widgets::toggle(p, theme, toggle, st.toggles[0], ctx.hovered(hit), s);
+    frame.hits.push((hit, row));
+
+    let row = ctx.next_row(p, &mut y, TOGGLE_RESERVE, Some(text.auto_update_hint));
+    let hit = Hit::Toggle(ToggleId::AutoUpdate);
+    let toggle = ctx.control_rect(row, 40.0);
+    let toggle = RectF {
+        top: toggle.top + ctx.v(6.0),
+        bottom: toggle.bottom - ctx.v(6.0),
+        ..toggle
+    };
+    widgets::row(
+        p,
+        theme,
+        ctx.fonts,
+        row,
+        GLYPH_UPDATE,
+        text.auto_update,
+        Some((text.auto_update_hint, theme.text_dim)),
+        ctx.title_right(row, TOGGLE_RESERVE),
+        ctx.hovered(hit),
+        s,
+    );
+    widgets::toggle(p, theme, toggle, st.toggles[2], ctx.hovered(hit), s);
     frame.hits.push((hit, row));
 
     let step_value = format!("{} %", st.cfg.step);

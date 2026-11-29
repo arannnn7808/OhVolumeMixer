@@ -1,7 +1,8 @@
 use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::{HWND, POINT};
 use windows::Win32::UI::Shell::{
-    Shell_NotifyIconW, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW,
+    Shell_NotifyIconW, NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIIF_INFO, NIM_ADD, NIM_DELETE,
+    NIM_MODIFY, NOTIFYICONDATAW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CreatePopupMenu, DestroyMenu, GetCursorPos, GetSystemMetrics, SetForegroundWindow,
@@ -58,6 +59,24 @@ pub fn remove(hwnd: HWND) {
     let nid = data(hwnd);
     unsafe {
         let _ = Shell_NotifyIconW(NIM_DELETE, &nid);
+    }
+}
+
+fn fill(slot: &mut [u16], text: &str) {
+    let limit = slot.len().saturating_sub(1);
+    for (target, ch) in slot.iter_mut().zip(text.encode_utf16().take(limit)) {
+        *target = ch;
+    }
+}
+
+pub fn notify(hwnd: HWND, message: &str) {
+    let mut nid = data(hwnd);
+    nid.uFlags = NIF_INFO;
+    nid.dwInfoFlags = NIIF_INFO;
+    fill(&mut nid.szInfoTitle, TOOLTIP);
+    fill(&mut nid.szInfo, message);
+    unsafe {
+        let _ = Shell_NotifyIconW(NIM_MODIFY, &nid);
     }
 }
 

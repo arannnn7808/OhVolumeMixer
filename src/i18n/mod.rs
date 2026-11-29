@@ -30,6 +30,9 @@ pub struct Text {
     pub name: &'static str,
     pub settings: &'static str,
     pub start_with_windows: &'static str,
+    pub auto_update: &'static str,
+    pub auto_update_hint: &'static str,
+    pub updating: &'static str,
     pub exit: &'static str,
     pub muted: &'static str,
     pub no_audio: &'static str,
@@ -57,7 +60,7 @@ pub struct Text {
     pub in_use: &'static str,
     pub theme: &'static str,
     pub font: &'static str,
-    pub themes: [&'static str; 10],
+    pub themes: [&'static str; 20],
     pub startup_failed: &'static str,
     pub config_invalid: &'static str,
 }

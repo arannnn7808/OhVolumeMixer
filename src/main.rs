@@ -8,6 +8,7 @@ mod input;
 mod settings;
 mod system;
 mod ui;
+mod update;
 
 fn main() {
     if let Err(e) = app::run() {
